@@ -11,13 +11,10 @@ class SinglePlayerGameTest {
 	private PartieMonoJoueur partie;
 
 	@BeforeEach
-	void setUp() {
+	public void setUp() {
 		partie = new PartieMonoJoueur();
 	}
 
-	/**
-	 * Si on envoie toutes les 20 boules dans la rigole, le score final est 0
-	 */
 	@Test
 	void toutDansLaRigole() {
 		lancerPlusieurs(20, 0);
@@ -34,24 +31,24 @@ class SinglePlayerGameTest {
 
 	@Test
 	void unSpare() {
-		faireUnSpare(); // 10 + 3
-		partie.enregistreLancer(3); // 3
+		faireUnSpare();
+		partie.enregistreLancer(3);
 		assertEquals(16, partie.score());
 		assertFalse(partie.estTerminee());
 	}
 
 	@Test
 	void deuxStrikes() {
-		faireUnStrike(); // 10 + 10 + 4
-		faireUnStrike(); // 10 + 4 + 3
-		partie.enregistreLancer(4); // 4
-		partie.enregistreLancer(3); // 3
+		faireUnStrike();
+		faireUnStrike();
+		partie.enregistreLancer(4);
+		partie.enregistreLancer(3);
 		assertEquals((10 + 10 + 4) + (10 + 4 + 3) + 4 + 3, partie.score());
 	}
 
 	@Test
 	void testOneStrike() {
-		faireUnStrike(); // 10 + 7
+		faireUnStrike();
 		assertEquals(2, partie.numeroTourCourant(), "On doit être au tour n°2");
 		assertEquals(1, partie.numeroProchainLancer(), "On doit être à la boule n°1");
 		partie.enregistreLancer(3);
@@ -70,17 +67,16 @@ class SinglePlayerGameTest {
 
 	@Test
 	void testTypicalGame() {
-		lancerPlusieurs(8, 3); // 6 points aux 4 1° tours -> 24
-		assertEquals(5, partie.numeroTourCourant()); // On est au tour n° 5
-		faireUnStrike(); // 10 + 10
-		faireUnSpare(); // 10 + 0
-		lancerPlusieurs(6, 0); // 0 points aux 3 tours suivants
-		lancerPlusieurs(3, 10); // 30 points au dernier tour
+		lancerPlusieurs(8, 3);
+		assertEquals(5, partie.numeroTourCourant());
+		faireUnStrike();
+		faireUnSpare();
+		lancerPlusieurs(6, 0);
+		lancerPlusieurs(3, 10);
 		assertTrue(partie.estTerminee());
 		assertEquals(84, partie.score());
 	}
 
-	// Quelques methodes utilitaires pour faciliter l'écriture des tests
 	private boolean lancerPlusieurs(int n, int quilles) {
 		boolean leTourcontinue = false;
 		for (int i = 0; i < n; i++) {

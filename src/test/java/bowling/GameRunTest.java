@@ -12,7 +12,7 @@ class GameRunTest {
 	private PartieMonoJoueur partie;
 
 	@BeforeEach
-	void setUp() {
+	public void setUp() {
 		partie = new PartieMonoJoueur();
 	}
 
@@ -60,9 +60,6 @@ class GameRunTest {
 				"On doit commencer le tour à la boule n°1");
 	}
 
-	/**
-	 * Pas plus de 20 boules dans un jeu
-	 */
 	@Test
 	void unLancerDeTrop() {
 		lancerPlusieurs(20, 0); // Le jeu est fini
@@ -73,7 +70,6 @@ class GameRunTest {
 		}, "Le jeu est fini, on doit avoir une exception");
 	}
 
-	// Quelques methodes utilitaires pour faciliter l'écriture des tests
 	private boolean lancerPlusieurs(int n, int quilles) {
 		boolean leTourcontinue = false;
 		for (int i = 0; i < n; i++) {
